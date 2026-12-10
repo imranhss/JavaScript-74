@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+        let userInput = Number(prompt("Enter number to check prime or not Prime"));
+
+        let jomakoro = 0;
+
+        let message = "";
+
+        for (let i = 1; i <= userInput; i++) {      // UserInput= 5
+            if (userInput % i == 0) {   // i=1, 2 , 3 , 4, 5 
+                jomakoro = jomakoro + 1;  // 0+1+1 = 2
+            }
+        }
+
+
+        if (jomakoro == 2) {
+            document.write("It is Prime Number");
+
+            //message += "It is Prime Number";
+
+        }
+        else {
+            document.write("It is not Prime Number");
+           // message += "It is not Prime Number";
+        }
+
+        document.write(message);
+        if (userInput % 2 == 0) {
+            message += "Even Number";
+        }
+        else {
+            message += "Odd Number";
+        }
+        document.write("<br>"+message);
+
+    </script>
+</body>
+
+</html>
