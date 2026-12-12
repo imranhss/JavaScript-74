@@ -10,23 +10,18 @@
 <body>
     <script>
         let guessNumber = parseInt(Math.random() * 10);
-        // document.write(guessNumber);
-
-
+        console.log(guessNumber);
         let chance = 1;
-
         let flag= true;
 
         while (chance <= 3) {
             let userInput = Number(prompt("Enter ur guess number "));
-            
-            
+                
             if (guessNumber == userInput) {
                 document.write("Congratulation, You win");
-                flag = false;
+                // flag = false;
                 break;
-            } 
-                       
+            }                        
             chance++;        
         }
 
