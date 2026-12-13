@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Click Counter Demo | Emran Code Box</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 40px;
+    }
+    #btn {
+      padding: 16px 32px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0b1f3a;
+      background: #f5b700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    #btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <h1>Click Counter</h1>
+  <button id="btn">Click me</button>
+
+  <script>
+    const btn = document.querySelector("#btn");
+    let count = 0;
+
+    btn.addEventListener("click", () => {
+      count++;
+      btn.textContent =
+        `Clicked ${count} times`;
+    });
+  </script>
+</body>
+</html>
