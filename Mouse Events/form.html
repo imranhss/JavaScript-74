@@ -10,12 +10,12 @@
 <body>
 
     <label for="">Name </label>
-    <input type="text" id="name" placeholder="Full Name" oninput="checkName()"> <br>
+    <input type="text" id="name" placeholder="Full Name" oninput="checkName()"> <small id="naInfo"></small> <br>
     <small id="nameInfo"></small> <br>
 
 
     <label for="">Email </label>
-    <input type="email" id="email" placeholder="example@example.com">
+    <input type="email" id="email" placeholder="example@example.com" oninput="checkEmail()" >
     <small id="emailInfo"></small> <br>
 
 
@@ -23,35 +23,60 @@
     <input type="password" id="password"> <br>
 
     <script>
-        
-        let email = document.getElementById('email').value;
+
+
         let password = document.getElementById('password').value;
 
         function checkName() {
             let name = document.getElementById('name').value;
             let info = document.getElementById('nameInfo');
             if (name.length == 0) {
-                let message = "Name must not be Empty";                
+                let message = "Name must not be Empty";
                 info.innerHTML = message;
                 info.style.color = "red";
-                info.style.fontSize= "8px";
+                info.style.fontSize = "8px";
             }
 
-            else if (!(name.length > 4 && name.length <= 30)) {
+            else if (!(name.length >= 4 && name.length <= 30)) {
 
-                let message = "Name must be between 4 to 30 character";               
+                let message = "Name must be between 4 to 30 character";
                 info.innerHTML = message;
                 info.style.color = "red";
-                info.style.fontSize= "8px";
+                info.style.fontSize = "8px";
 
             }
-            else {                
+            else {
                 info.innerHTML = "";
+                let naInfo = document.getElementById('naInfo')
+                naInfo.innerHTML = "✔️ Valid";
+                naInfo.style.color = "Green";
+            }
+        }
+
+        function checkEmail() {
+            let email = document.getElementById('email').value;
+            let info = document.getElementById('emailInfo');
+
+            let pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (email.length == 0) {
+                info.innerHTML = "❌";
+                info.style.color = "Red";
+
             }
 
-           
+            else if (!pattern.test(email)) {
+                info.innerHTML = "❌";
+                info.style.color = "Red";
+
+            }
+            else{
+                info.innerHTML = "✔️";
+                info.style.color = "Green";
+            }
 
         }
+
+
 
     </script>
 

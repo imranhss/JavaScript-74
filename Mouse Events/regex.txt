@@ -1,0 +1,13 @@
+
+/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+
+
+
+Pattern	Meaning
+^	Starts with
+[a-zA-Z0-9._%+-]+	Email username
+@	Must contain @
+[a-zA-Z0-9.-]+	Domain name
+\.	Must contain a dot
+[a-zA-Z]{2,}	Extension must have at least 2 letters
+$	Ends here
