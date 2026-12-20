@@ -51,14 +51,16 @@
             const name = document.getElementById('name').value;
             const contact = document.getElementById('contact').value;
             const remarks = document.getElementById('remarks').value;
-            const location = document.getElementById('location').value;
+            let location = document.getElementById('location').value;
             const gender = document.querySelector('input[type=radio]:checked').value;
 
             const sub = document.querySelectorAll('input[type=checkbox]:checked');
 
+            location = "Apple";
+
             let subject = []; // [1,2,5,7,9]
 
-            for(let i = 0; i< sub.length; i++){
+            for (let i = 0; i < sub.length; i++) {
                 subject.push(sub[i].value);
             }
 
@@ -77,11 +79,11 @@
             // output += "Location: " + location + "<br>";
 
             let output = "Name: " + name + "\n" +
-            "Contact: " + contact + "\n"+
-            "Remarks: " + remarks + "\n"+
-            "Gender: " + gender + "\n"+
-            "Subject: " + subject.join(", ") + "\n"+            
-            "Location: " + location + "\n";
+                "Contact: " + contact + "\n" +
+                "Remarks: " + remarks + "\n" +
+                "Gender: " + gender + "\n" +
+                "Subject: " + subject.join(", ") + "\n" +
+                "Location: " + location + "\n";
 
 
             let newWindow = window.open('', '_blank');
